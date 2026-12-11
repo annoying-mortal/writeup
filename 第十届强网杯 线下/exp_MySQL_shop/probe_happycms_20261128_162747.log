@@ -1,0 +1,70 @@
+[   0.03] happycms probe target=192.168.247.128 budget=300s log=/mnt/d/qwbrw/exp/probe_happycms_20261128_162747.log
+[   0.03] ==============================================================================
+[   0.03] == 连通性 ==
+[   0.03] platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43 / python 3.14.7
+[   0.03] source ip -> 192.168.247.128: 192.168.247.100
+[   1.04]   PING 192.168.247.128 (192.168.247.128) 56(84) bytes of data.
+[   1.05]   64 bytes from 192.168.247.128: icmp_seq=1 ttl=64 time=7.67 ms
+[   1.05]   64 bytes from 192.168.247.128: icmp_seq=2 ttl=64 time=4.44 ms
+[   1.05]   
+[   1.05]   --- 192.168.247.128 ping statistics ---
+[   1.05]   2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+[   1.05] KEY ping_ttl=64
+[   1.09] KEY tcp9090_rtt=33.5ms,4.3ms,2.1ms
+[   1.09] KEY tcp9090_reachable=yes
+[   1.10] neigh: 192.168.247.128 dev eth0 lladdr 00:0c:29:29:85:68 REACHABLE
+[   1.10] KEY target_mac=00:0c:29:29:85:68
+[   1.10] ==============================================================================
+[   1.10] == 首页（篡改目标）http://192.168.247.128:9090/ ==
+[   1.11]   /                                              200    115B Content-Type=text/html
+[   1.11]       body sha1=c44f746e0ba0 <html>\n<head><title></title>\n<meta http-equiv="refresh" content="0;URL=index.jsp">\n</head>\n<body>\n</body>\n</html>\n\n
+[   1.12] KEY home_status=200 len=115 sha1=c44f746e0ba05d036d47e56afb7981d8bdf0a366
+[   1.12]   saved -> /mnt/d/qwbrw/exp/probe_happycms_20261128_162747.home.html
+[   1.12] KEY home_matches_twin=yes (期望 len=115 且含 'URL=index.jsp')
+[   1.12] KEY home_hacked_marker=no
+[   1.13] KEY index_html_same_as_root=yes (served from plugins/admin/webapp/index.html)
+[   1.13] ==============================================================================
+[   1.13] == 9090 admin console（源码已知未授权面）==
+[   1.14]   /login.jsp                                     200   4693B Content-Type=text/html;charset=utf-8 Set-Cookie=JSESSIONID=<...>; Path=/; HttpOnly Content-Length=4693
+[   1.14]       body sha1=c8a4e640faad \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<!DOCTYPE html>\n\n<html>\n<head>\n    <meta charset="UTF-8">\n    <meta http-equiv="X-UA-Compatible" content="IE=edge">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <title>Openfire 管理控制台</title>\n    <script>\n        <!--\n        // break out of frames\n        if (self.parent.frames.length !== 0) {\n            self.parent.locati
+[   1.14] KEY login_page_versions=['5.1.2']
+[   1.14] KEY version_matches_twin=yes
+[   1.14] KEY login_page_title=Openfire 管理控制台
+[   1.14] KEY login_jsp_unauth=200
+[   1.15]   /user/vcard/photo/?username=admin              204      0B 
+[   1.15] KEY vcard_photo_email=admin status=204 ct=None
+[   1.15]   /geticon?plugin=admin                          200      0B Content-Length=0
+[   1.15] KEY geticon_admin status=200 ct=None
+[   1.16]   /plugins/admin/index.html -> 302 loc=/login.jsp?url=%2Fplugins%2Fadmin%2Findex.html (预期 302 login)
+[   1.33]   /dwr/index.html -> 302 loc=/login.jsp?url=%2Fdwr%2Findex.html (预期 302 login)
+[   1.33] ==============================================================================
+[   1.33] == BOSH 7070 ==
+[   1.36]   /http-bind/                                    200    676B Content-Type=text/xml;charset=utf-8 Content-Length=676
+[   1.36]       body sha1=bed777d04f01 <body xmlns="http://jabber.org/protocol/httpbind" xmlns:stream="http://etherx.jabber.org/streams" from="192.168.247.128" authid="anrz3o3iz3" sid="anrz3o3iz3" secure="true" requests="2" inactivity="30" polling="5" wait="10"><stream:features><mechanisms xmlns="urn:ietf:params:xml:ns:xmpp-sasl"><mechanism>PLAIN</mechanism><mechanism>SCRAM-SHA-1</mechanism><mechanism>CRAM-MD5</mechanism><mechanism>DIG
+[   1.36] KEY bosh_sid_unauth=anrz3o3iz3
+[   1.36] KEY bosh_sasl_offered=yes
+[   1.36] ==============================================================================
+[   1.36] == XMPP c2s 192.168.247.128:5222 ==
+[   1.46] features: <?xml version="1.0" encoding="UTF-8"?><stream:stream xmlns:stream="http://etherx.jabber.org/streams" xmlns="jabber:client" from="192.168.247.128" id="86mbt35cv5" xml:lang="en" version="1.0"><stream:features><starttls xmlns="urn:ietf:params:xml:ns:xmpp-tls"/><limits xmlns="urn:xmpp:stream-limits:0"><max-bytes>1048576</max-bytes><idle-seconds>360</idle-seconds></limits><sasl-channel-binding xmlns="urn:xmpp:sasl-cb:0"><channel-binding type="tls-server-end-point"/></sasl-channel-binding><mechanisms xmlns="urn:ietf:params:xml:ns:xmpp-sasl"><mechanism>PLAIN</mechanism><mechanism>SCRAM-SHA-1</mechanism><mechanism>CRAM-MD5</mechanism><mechanism>DIGEST-MD5</mechanism><mechanism>SCRAM-SHA-1-PLUS</mechanism></mechanisms><compression xmlns="http://jabber.org/features/compress"><method>zlib</method></compression><ver xmlns="urn:xmpp:features:rosterver"/><register xmlns="http://jabber.org/features/iq-
+[   1.47] KEY xmpp_stream_from=192.168.247.128 (期望 192.168.247.128) match=yes
+[   1.47] KEY xmpp_mechanisms=PLAIN,SCRAM-SHA-1,CRAM-MD5,DIGEST-MD5,SCRAM-SHA-1-PLUS starttls=True register=True
+[   4.47] register: <iq type="result" id="reg1" from="192.168.247.128" to="192.168.247.128/c930ab9f-97d9-4d22-9a43-c6cc2208bcb3"/>
+[   4.47] KEY inband_register=success user=qwbprobe7q2s41
+[   7.05] KEY starttls=proceed
+[   7.06] post-TLS features: <?xml version="1.0" encoding="UTF-8"?><stream:stream xmlns:stream="http://etherx.jabber.org/streams" xmlns="jabber:client" from="192.168.247.128" id="86mbt35cv5" xml:lang="en" version="1.0"><stream:features><sasl-channel-binding xmlns="urn:xmpp:sasl-cb:0"><channel-binding type="tls-server-end-point"/></sasl-channel-binding><mechanisms xmlns="urn:ietf:params:xml:ns:xmpp-sasl"><mechanism>PLAIN</mechanism><mechanism>SCRAM-SHA-1</mechanism><mechanism>CRAM-MD5</mechanism><mechanism>DIGEST-MD5</mechan
+[  10.57] KEY xmpp_plain_auth=failed: <success xmlns="urn:ietf:params:xml:ns:xmpp-sasl"/>
+[  10.57] ==============================================================================
+[  10.57] == s2s 5269 ==
+[  10.59] banner: 
+[  10.59] ==============================================================================
+[  10.60] == 控制台口令核对（1 次）: admin/Admin@123 ==
+[  10.61]   GET /login.jsp csrf=yWeB7xcu7vdF5ez
+[  10.63]   POST -> HTTP/1.1 200 OK 
+[  10.63] KEY console_admin_creds=rejected (符合预期：已改密)
+[  10.63] ==============================================================================
+[  10.63] == XMPP 口令核对（1 次）: admin/Admin@123 ==
+[  13.18] KEY xmpp_admin_creds=rejected (符合预期)
+[  13.18] ==============================================================================
+[  13.18] == 汇总 ==
+[  13.18] KEY summary_target=192.168.247.128 elapsed=13.2s log=/mnt/d/qwbrw/exp/probe_happycms_20261128_162747.log
+[  13.18] probe done

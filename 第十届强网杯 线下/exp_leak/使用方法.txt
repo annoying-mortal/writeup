@@ -1,0 +1,2 @@
+python exp_leak.py --host 192.168.8.150 --token   /tmp/.display_token
+python exp_leak.py --host <靶机IP> --token <32位token>
